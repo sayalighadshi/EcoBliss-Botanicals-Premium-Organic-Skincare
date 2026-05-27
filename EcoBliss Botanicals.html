@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoBliss Botanicals | Premium Organic Skincare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --dark:#030403;
+  --black:#080b08;
+  --card:#101510;
+  --green:#22c55e;
+  --green2:#86efac;
+  --gold:#d4af37;
+  --gold2:#facc15;
+  --white:#fff;
+  --muted:#b9c2b9;
+  --glass:rgba(255,255,255,.08);
+  --border:rgba(212,175,55,.28);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--dark);
+  color:var(--white);
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+section{padding:95px 8%}
+.btn{
+  display:inline-block;
+  padding:14px 32px;
+  border-radius:40px;
+  background:linear-gradient(135deg,var(--gold),var(--green));
+  color:#000;
+  font-weight:800;
+  box-shadow:0 15px 35px rgba(34,197,94,.25);
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-4px)}
+.title{text-align:center;margin-bottom:50px}
+.title h2{
+  font-family:'Playfair Display',serif;
+  font-size:46px;
+  color:var(--gold);
+}
+.title span{color:var(--green)}
+.title p{color:var(--muted);margin-top:10px}
+
+/* Preloader */
+#preloader{
+  position:fixed;
+  inset:0;
+  background:#020302;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  animation:hide 1s forwards;
+  animation-delay:2.3s;
+}
+.loader{text-align:center}
+.loader h1{
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  color:var(--gold);
+}
+.loader span{color:var(--green)}
+.loader p{color:var(--muted);letter-spacing:4px;margin-top:10px}
+.ring{
+  width:80px;height:80px;
+  border:4px solid rgba(255,255,255,.1);
+  border-top:4px solid var(--green);
+  border-radius:50%;
+  margin:0 auto 25px;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+
+/* Header */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  color:var(--gold);
+}
+.logo span{color:var(--green)}
+nav a{
+  margin-left:24px;
+  color:#eee;
+  font-weight:500;
+}
+nav a:hover{color:var(--green)}
+.menu{display:none;font-size:26px}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:45px;
+  align-items:center;
+  background:
+  radial-gradient(circle at 20% 20%,rgba(34,197,94,.18),transparent 35%),
+  linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.88)),
+  url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-position:center;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:68px;
+  line-height:1.05;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+  color:#e5e5e5;
+  margin:25px 0;
+  font-size:18px;
+  line-height:1.8;
+}
+.hero-card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:25px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+.hero-card img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:22px;
+}
+.badge{
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  color:var(--green2);
+  margin-bottom:18px;
+}
+
+/* Cards */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:26px;
+}
+.card{
+  background:linear-gradient(145deg,#0d100d,#151b15);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:28px;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 25px 50px rgba(34,197,94,.18);
+}
+.card i{font-size:35px;color:var(--green);margin-bottom:18px}
+.card h3{color:var(--gold);margin-bottom:12px}
+.card p{color:var(--muted);line-height:1.7}
+
+/* About */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+.about img{
+  width:100%;
+  border-radius:30px;
+  border:1px solid var(--border);
+}
+.about h2{
+  font-family:'Playfair Display',serif;
+  font-size:44px;
+  color:var(--gold);
+}
+.about p{
+  color:var(--muted);
+  line-height:1.9;
+  margin:18px 0;
+}
+
+/* Products */
+.product img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:18px;
+}
+.price{
+  color:var(--green);
+  font-size:22px;
+  font-weight:800;
+  margin:12px 0;
+}
+
+/* Counters */
+.stats{
+  background:linear-gradient(135deg,#071107,#11140b);
+}
+.stat{
+  text-align:center;
+}
+.stat h3{
+  font-size:42px;
+  color:var(--gold);
+}
+.stat p{color:var(--muted)}
+
+/* Banner */
+.banner{
+  text-align:center;
+  background:
+  linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.85)),
+  url('https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;
+  background-attachment:fixed;
+}
+.banner h2{
+  font-family:'Playfair Display',serif;
+  font-size:52px;
+  color:var(--gold);
+}
+.banner p{
+  max-width:720px;
+  margin:18px auto 28px;
+  color:#ddd;
+}
+
+/* Gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+}
+.gallery img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:20px;
+  border:1px solid var(--border);
+  transition:.4s;
+}
+.gallery img:hover{transform:scale(1.05)}
+
+/* FAQ */
+.faq-item{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-bottom:15px;
+  overflow:hidden;
+}
+.faq-q{
+  padding:18px;
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+  color:var(--gold);
+  font-weight:700;
+}
+.faq-a{
+  display:none;
+  padding:0 18px 18px;
+  color:var(--muted);
+}
+
+/* Contact */
+.contact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+}
+input,textarea{
+  width:100%;
+  padding:15px;
+  margin-bottom:15px;
+  background:#070907;
+  border:1px solid var(--border);
+  color:#fff;
+  border-radius:12px;
+  outline:none;
+}
+textarea{height:130px}
+
+/* Footer */
+footer{
+  background:#020302;
+  padding:55px 8% 25px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.social a{
+  display:inline-flex;
+  width:42px;height:42px;
+  align-items:center;justify-content:center;
+  border-radius:50%;
+  border:1px solid var(--border);
+  color:var(--green);
+  margin:15px 6px;
+}
+.whatsapp{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#25d366;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:30px;
+  color:white;
+  z-index:999;
+}
+
+/* Animation */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Mobile */
+@media(max-width:900px){
+  nav{
+    position:absolute;
+    top:72px;
+    right:8%;
+    width:240px;
+    background:#050705;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:18px;
+    display:none;
+    flex-direction:column;
+  }
+  nav.active{display:flex}
+  nav a{margin:12px 0}
+  .menu{display:block}
+  .hero,.about,.contact{grid-template-columns:1fr}
+  .hero h1{font-size:43px}
+  .hero-card img{height:300px}
+  section{padding:75px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<div id="preloader">
+  <div class="loader">
+    <div class="ring"></div>
+    <h1>EcoBliss <span>Botanicals</span></h1>
+    <p>PURE • ORGANIC • LUXURY</p>
+  </div>
+</div>
+
+<header>
+  <div class="logo">EcoBliss <span>Botanicals</span></div>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text reveal">
+    <span class="badge">Premium Organic Skincare</span>
+    <h1>Luxury Beauty With <span>Botanical Purity</span></h1>
+    <p>EcoBliss Botanicals creates eco-friendly skincare products crafted with organic ingredients, clean formulas, and sustainable beauty values.</p>
+    <a href="#products" class="btn">Explore Collection</a>
+  </div>
+
+  <div class="hero-card reveal">
+    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80">
+  </div>
+</section>
+
+<section id="about">
+  <div class="about reveal">
+    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=80">
+    <div>
+      <h2>About EcoBliss Botanicals</h2>
+      <p>EcoBliss Botanicals is a premium skincare brand founded with a mission to create natural, eco-friendly, and effective skincare products.</p>
+      <p>Our products are inspired by nature and designed for people who love clean beauty, healthy skin, and sustainable living.</p>
+      <a href="#contact" class="btn">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="grid reveal">
+    <div class="card stat"><h3>100%</h3><p>Eco-Friendly Vision</p></div>
+    <div class="card stat"><h3>25+</h3><p>Beauty Products</p></div>
+    <div class="card stat"><h3>500+</h3><p>Happy Customers</p></div>
+    <div class="card stat"><h3>4.9★</h3><p>Customer Rating</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="title reveal">
+    <h2>Our <span>Services</span></h2>
+    <p>Premium skincare solutions for natural beauty.</p>
+  </div>
+
+  <div class="grid reveal">
+    <div class="card"><i class="fa-solid fa-leaf"></i><h3>Organic Skincare</h3><p>Natural products made with botanical ingredients.</p></div>
+    <div class="card"><i class="fa-solid fa-spa"></i><h3>Beauty Consultation</h3><p>Personal guidance for skincare routines.</p></div>
+    <div class="card"><i class="fa-solid fa-recycle"></i><h3>Eco Packaging</h3><p>Sustainable packaging for a greener future.</p></div>
+    <div class="card"><i class="fa-solid fa-heart"></i><h3>Cruelty-Free Care</h3><p>Ethical products made with love and responsibility.</p></div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="title reveal">
+    <h2>Featured <span>Products</span></h2>
+    <p>Best-selling skincare for glowing skin.</p>
+  </div>
+
+  <div class="grid reveal">
+    <div class="card product">
+      <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80">
+      <h3>Glow Face Serum</h3>
+      <p>Hydrating serum for radiant and soft skin.</p>
+      <div class="price">$24.99</div>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="card product">
+      <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=80">
+      <h3>Herbal Cleanser</h3>
+      <p>Gentle cleanser for fresh and clean skin.</p>
+      <div class="price">$14.99</div>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+
+    <div class="card product">
+      <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=80">
+      <h3>Botanical Cream</h3>
+      <p>Soft moisturizing cream with natural extracts.</p>
+      <div class="price">$19.99</div>
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="banner reveal">
+  <h2>Embrace Nature, Embrace Purity</h2>
+  <p>Choose skincare that supports your beauty, confidence, and the planet.</p>
+  <a href="#contact" class="btn">Shop Now</a>
+</section>
+
+<section>
+  <div class="title reveal">
+    <h2>Why Choose <span>EcoBliss?</span></h2>
+  </div>
+
+  <div class="grid reveal">
+    <div class="card"><i class="fa-solid fa-seedling"></i><h3>Natural Ingredients</h3><p>Plant-based formulas for gentle skincare.</p></div>
+    <div class="card"><i class="fa-solid fa-shield-heart"></i><h3>Safe & Gentle</h3><p>Perfect for everyday skincare routines.</p></div>
+    <div class="card"><i class="fa-solid fa-earth-americas"></i><h3>Sustainable Beauty</h3><p>Eco-conscious values with premium care.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="title reveal">
+    <h2>Instagram <span>Gallery</span></h2>
+    <p>Premium skincare moments and product beauty.</p>
+  </div>
+
+  <div class="gallery reveal">
+    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80">
+    <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80">
+    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80">
+    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=700&q=80">
+  </div>
+</section>
+
+<section>
+  <div class="title reveal">
+    <h2>Client <span>Reviews</span></h2>
+  </div>
+
+  <div class="grid reveal">
+    <div class="card"><p>“EcoBliss products made my skin feel soft, fresh, and naturally glowing.”</p><h3>- Priya</h3></div>
+    <div class="card"><p>“Premium packaging, beautiful fragrance, and amazing product quality.”</p><h3>- Anjali</h3></div>
+    <div class="card"><p>“Perfect skincare brand for eco-conscious beauty lovers.”</p><h3>- Sneha</h3></div>
+  </div>
+</section>
+
+<section>
+  <div class="title reveal">
+    <h2>Beauty <span>Blog</span></h2>
+  </div>
+
+  <div class="grid reveal">
+    <div class="card"><h3>5 Tips for Glowing Skin</h3><p>Simple habits to keep your skin naturally radiant.</p></div>
+    <div class="card"><h3>Why Organic Skincare?</h3><p>Learn why botanical ingredients are better for your skin.</p></div>
+    <div class="card"><h3>Eco Beauty Routine</h3><p>Create a sustainable beauty lifestyle with EcoBliss.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="title reveal">
+    <h2>FAQ</h2>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">Are your products natural? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">Yes, EcoBliss Botanicals focuses on natural and skin-friendly ingredients.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">Do you use eco-friendly packaging? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">Yes, we believe in sustainable and eco-conscious packaging.</div>
+  </div>
+
+  <div class="faq-item reveal">
+    <div class="faq-q">Can customers order online? <i class="fa-solid fa-plus"></i></div>
+    <div class="faq-a">Yes, customers can contact us online for product orders and inquiries.</div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="title reveal">
+    <h2>Contact <span>Us</span></h2>
+  </div>
+
+  <div class="contact reveal">
+    <div class="card">
+      <h3>EcoBliss Botanicals</h3>
+      <p><b>Founder:</b> Sayali Vikas Ghadshi</p>
+      <p><b>Email:</b> ghadshisayali2@gmail.com</p>
+      <p><b>Phone:</b> 7977193279</p>
+      <p><b>Brand:</b> Premium Organic Skincare</p>
+    </div>
+
+    <form class="card">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Your Message"></textarea>
+      <button class="btn" type="button">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <h2 class="logo">EcoBliss <span>Botanicals</span></h2>
+  <p>Premium eco-friendly skincare for natural beauty.</p>
+
+  <div class="social">
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+
+  <p>© 2026 EcoBliss Botanicals. All Rights Reserved.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/917977193279" target="_blank">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+function toggleMenu(){
+  document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll(".faq-q").forEach(q=>{
+  q.addEventListener("click",()=>{
+    let ans=q.nextElementSibling;
+    ans.style.display = ans.style.display === "block" ? "none" : "block";
+  });
+});
+
+function reveal(){
+  document.querySelectorAll(".reveal").forEach(el=>{
+    let top=el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add("active");
+    }
+  });
+}
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
+</script>
+
+</body>
+</html>
